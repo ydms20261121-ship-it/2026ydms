@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>천천히 걷기</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    background: url("bg.gif") center center / cover no-repeat fixed;
+    position: relative;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+  }
+  .character {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100vh;
+    max-width: 100vw;
+    transform: translateX(-50%);
+    object-fit: contain;
+    object-position: center center;
+  }
+  .home-button {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7a27f;
+    border: 2px solid #f28a5e;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 34px;
+    line-height: 1;
+  }
+  .home-button:hover { background: #ffc0a5; }
+  .music-button {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    text-shadow: 0 1px 3px #777;
+  }
+</style>
+</head>
+<body>
+  <img class="character" src="w1.gif" alt="곰 캐릭터가 걷는 모습">
+  <a class="home-button" href="index.html" aria-label="홈으로 돌아가기">⌂</a>
+  <button class="music-button" id="musicButton" aria-label="배경음악 재생 또는 일시정지">🔊</button>
+  <audio id="bgm" src="music1.mp3" autoplay loop preload="auto"></audio>
+<script>
+  const bgm = document.getElementById('bgm');
+  const musicButton = document.getElementById('musicButton');
+  function startMusic() { bgm.play().catch(() => {}); }
+  window.addEventListener('load', startMusic);
+  document.addEventListener('click', startMusic, { once: true });
+  musicButton.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (bgm.paused) { bgm.play(); musicButton.textContent = '🔊'; }
+    else { bgm.pause(); musicButton.textContent = '🔇'; }
+  });
+</script>
+</body>
+</html>
