@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기능 갈래</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Arial,"Malgun Gothic",sans-serif;background:#dff3ff}
+main{position:relative;width:100vw;height:100vh;min-height:420px;background:url("bg.gif") center/cover no-repeat;display:flex;flex-direction:column;align-items:center}
+h1{margin:38px 0 0;color:#c86b38;font-size:clamp(30px,5vw,58px);font-weight:700;letter-spacing:.08em;text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff}
+.buttons{margin-top:auto;margin-bottom:8vh;width:min(86vw,900px);display:flex;justify-content:space-between;gap:28px}
+.buttons a{display:flex;align-items:center;justify-content:center;width:clamp(130px,22vw,205px);height:clamp(62px,10vw,92px);border:1px solid #ed853d;border-radius:13px;background:#f9b095;color:#000;text-decoration:none;font-size:clamp(18px,2.7vw,30px);font-weight:700;white-space:nowrap;transition:transform .15s,filter .15s}
+.buttons a:hover{transform:translateY(-3px);filter:brightness(1.05)}
+@media(max-width:600px){h1{margin-top:24px}.buttons{gap:8px;width:96vw;margin-bottom:5vh}.buttons a{font-size:clamp(13px,4vw,20px);height:60px;border-radius:10px}}
+</style></head><body><main>
+<h1>기능 갈래</h1><nav class="buttons" aria-label="기능 선택"><a href="w1.html">천천히 걷기</a><a href="fast.html">빠르게 걷기</a><a href="r1.html">뛰기</a></nav>
+<audio id="bgm" src="1bmg.mp3" autoplay loop preload="auto"></audio></main>
+<script>const bgm=document.getElementById('bgm');window.addEventListener('load',()=>bgm.play().catch(()=>{}));document.addEventListener('pointerdown',()=>bgm.play().catch(()=>{}),{once:true});</script>
+</body></html>
